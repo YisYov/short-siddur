@@ -1,0 +1,38 @@
+@font-face{font-family:SH;src:url(GuttmanKeren.ttf)}
+@font-face{font-family:FRL;src:url(frl400.woff);font-weight:400}
+@font-face{font-family:FRL;src:url(frl500.woff);font-weight:500}
+@page{size:148mm 210mm;margin:14mm 13mm 15mm 13mm;@bottom-center{content:counter(page);font:400 7pt FRL,serif;color:#a39a8a;margin-bottom:9mm}}
+*{box-sizing:border-box}
+html,body{margin:0;color:#2a2520;background:#fff}
+body{font:var(--fs,12.5pt)/1.72 SH,serif;padding-right:19mm}
+
+header{text-align:center;margin:0 -19mm 2mm 0}
+h1{font:400 22pt/1.2 SH,serif;margin:0}
+.sub{font:400 8.5pt/1.3 FRL,serif;color:#857a68;margin:1mm 0 0}
+.open{text-align:center;color:#857a68;margin:3mm -19mm 3mm 0;font-size:11.5pt}
+.b{margin:0 0 2.2mm}
+.l{position:relative}
+.lab,.sh{position:absolute;right:-20mm;top:0.55em;width:18mm;margin:0;font:500 6.5pt/1.3 FRL,serif;color:#857a68;text-align:left;text-indent:0;letter-spacing:.02em}
+.hvh{font:500 8pt/1.3 FRL,serif;color:#857a68;text-align:center;margin:1mm -19mm 1mm 0}
+.l{break-inside:avoid}
+.l.c{padding-right:0}
+.first{font-weight:700;font-size:1.12em}
+.ib{margin:0.5mm 0 1mm;padding:0 3mm 0 0;border-right:0.3mm solid #cfc8bb;break-inside:avoid}
+.ib[hidden]{display:none}
+.ir{display:flex;gap:2mm;align-items:baseline;line-height:1.5}
+.ik{font:500 7pt/1.3 FRL,serif;color:#857a68;white-space:nowrap}
+.it{font-size:10.5pt}
+.wd{font:500 8pt/1.4 FRL,serif;color:#857a68;margin:0.5mm 0}
+.nt{font:400 7.5pt/1.4 FRL,serif;color:#857a68;margin:1mm 0}
+.close{margin:3mm -19mm 0 0;text-align:center;font-size:11.5pt;color:#2a2520}
+.ad{font-size:.75em;color:#857a68}
+.fr{font-family:FRL,serif;font-weight:500}
+.cnt,.miss,button{display:none}
+footer{margin:4mm -19mm 0 0;font:400 6.5pt/1.45 FRL,serif;color:#857a68;text-align:center;break-inside:avoid}
+.ins{font:400 8pt/1.4 FRL,serif;color:#857a68;text-align:center;margin:2mm -19mm 2mm 0}
+.cover{height:178mm;display:flex;flex-direction:column;justify-content:center;align-items:center;margin-right:-19mm;break-after:page}
+.cover h1{font-size:34pt}
+.cover .sub{font-size:10pt;margin-top:3mm}
+.back{break-before:page;height:178mm;display:flex;flex-direction:column;justify-content:flex-end;margin-right:-19mm}
+.back footer{margin:0}
+body.mid main{padding-top:2mm}

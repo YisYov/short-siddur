@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>סידור קצר</title>
+<meta name="description" content="סידור קצר לשעת הדחק, על פי המקורות: תפילות מקוצרות, בנוסחים טהורים, לטלפון ובלי אינטרנט.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="assets/icon-192.png">
+<link rel="apple-touch-icon" href="assets/icon-192.png">
+<meta name="theme-color" content="#f5efe3" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#141210" media="(prefers-color-scheme: dark)">
+<style>
+@font-face{font-family:SH;src:url(assets/GuttmanKeren.ttf);font-weight:400;font-display:swap}
+@font-face{font-family:FRL;src:url(assets/frl400.woff);font-weight:400;font-display:swap}
+@font-face{font-family:FRL;src:url(assets/frl500.woff);font-weight:500;font-display:swap}
+:root{color-scheme:light dark;--bg:light-dark(#f5efe3,#141210);--ink:light-dark(#2a2520,#ece5d8);--mut:light-dark(#857a68,#9a8f7d);--line:light-dark(#ddd2bd,#2c2722);--soft:light-dark(#ebe2d1,#1d1a17)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 FRL,"Frank Ruhl Libre",serif;-webkit-font-smoothing:antialiased}
+main{max-width:560px;margin:0 auto;padding:48px 22px 64px}
+h1{font:400 44px/1.2 SH,serif;margin:0 0 6px;text-align:center}
+.sub{color:var(--mut);text-align:center;margin:0 0 36px}
+ul{list-style:none;margin:0;padding:0}
+li{margin:0 0 12px}
+a.it{display:block;padding:16px 20px;border-radius:18px;background:var(--soft);color:inherit;text-decoration:none}
+a.it b{display:block;font:400 26px/1.3 SH,serif}
+a.it span{color:var(--mut);font-size:15px}
+a.it:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.soon{padding:12px 20px;color:var(--mut)}
+.ft{margin-top:40px;color:var(--mut);font-size:14px;text-align:center}
+.ft a{color:inherit}
+</style>
+</head>
+<body>
+<main>
+<h1>סידור קצר</h1>
+<p class="sub">תפילות מקוצרות לשעות דחוקות, על פי המקורות</p>
+<ul>
+<li><a class="it" href="havinenu/"><b>הביננו</b><span>מעין שמונה עשרה, בבלי וירושלמי, ומעין כל ברכה וברכה</span></a></li>
+<li><a class="it" href="https://yisyov.github.io/short-birkat-hamazon/"><b>ברכת המזון הקצר</b><span>נוסח רבי יצחק עבאדי זצ"ל (אור יצחק)</span></a></li>
+<li class="soon">בעתיד: שחרית, מנחה וערבית בקיצור</li>
+</ul>
+<p class="ft">עובד גם בלי אינטרנט. <a href="https://github.com/YisYov/short-siddur" target="_blank" rel="noopener">קוד פתוח בגיטהאב</a></p>
+</main>
+<script>if('serviceWorker' in navigator){window.addEventListener('load',()=>{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{}); navigator.serviceWorker.register('sw.js').catch(()=>{});navigator.serviceWorker.register('/short-birkat-hamazon/sw.js',{scope:'/short-birkat-hamazon/'}).catch(()=>{})})}</script>
+<script data-goatcounter="https://yiyo.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>
