@@ -1,5 +1,5 @@
 // מטמון תחילה (cache-first). כל שינוי בקבצים: להעלות את מספר הגרסה ב-CACHE.
-const CACHE='short-siddur-v9';
+const CACHE='short-siddur-v10';
 const FILES=['./','index.html','manifest.webmanifest','havinenu/','havinenu/index.html','havinenu/iyun/','havinenu/iyun/index.html',
  'assets/GuttmanKeren.ttf','assets/frl400.woff','assets/frl500.woff',
  'assets/icon-192.png','assets/icon-512.png','assets/maskable-512.png'];

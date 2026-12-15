@@ -20,6 +20,16 @@ html{scroll-behavior:smooth;scroll-padding-top:16px}
 body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.8 FRL,"Frank Ruhl Libre",serif;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
 a{color:inherit;text-decoration:underline;text-decoration-color:var(--mut);text-decoration-thickness:1px;text-underline-offset:4px;text-decoration-skip-ink:none}
 a:hover{text-decoration-color:var(--ink)}
+a.wk{text-decoration-style:dotted;text-decoration-color:var(--mut)}
+a.sf{cursor:pointer}
+a.sf::after{content:"";display:inline-block;width:.42em;height:.42em;margin-inline-start:.25em;border-radius:50%;background:var(--mut);vertical-align:.18em;opacity:.7}
+.sbx{margin:6px 0 20px;padding:16px 18px 6px;background:var(--card);border-radius:16px;box-shadow:0 1px 0 var(--line),0 8px 28px -18px rgba(0,0,0,.35);max-height:62vh;overflow:auto;animation:sbx .18s ease-out}
+@keyframes sbx{from{opacity:0;transform:translateY(-4px)}}
+@media (prefers-reduced-motion:reduce){.sbx{animation:none}}
+.sbx .h{position:sticky;top:-16px;background:var(--card);display:flex;justify-content:space-between;align-items:center;gap:10px;font:500 14px/1.4 FRL,serif;color:var(--mut);margin:-16px -18px 10px;padding:12px 18px}
+.sbx .x{all:unset;cursor:pointer;width:32px;height:32px;display:grid;place-items:center;border-radius:50%;background:var(--soft);color:var(--ink)}
+.sbx p{margin:0 0 10px;font:19px/1.85 SH,serif}
+.sbx .ft{font:14px/1.4 FRL,serif;margin:4px 0 12px}
 .top{max-width:760px;margin:0 auto;padding:18px 22px 0;display:flex;gap:18px;font-size:15px;color:var(--mut)}
 .top a{text-decoration:none}
 header.hero{max-width:760px;margin:0 auto;padding:56px 22px 40px}
@@ -80,11 +90,11 @@ footer .back{display:inline-block;margin-bottom:14px;padding:12px 22px;border-ra
 <p class="deck">תפילה קצרה לשעת הדחק: מהמשנה והגמרא, דרך הראשונים והשולחן ערוך, ועד מהרי"ץ, הקומרנא ולמעשה.</p>
 <p class="meta">14 פרקים · כ-18 דקות קריאה</p>
 </header>
-<nav class="toc" aria-label="תוכן העניינים"><p class="tt">תוכן העניינים</p><ol><li><a href="#s1"><span class="tn">א</span>מהי תפילת הביננו</a></li><li><a href="#s2"><span class="tn">ב</span>המקור בחז"ל</a></li><li><a href="#s3"><span class="tn">ג</span>טעם התקנה ולמה זה טוב</a></li><li><a href="#s4"><span class="tn">ד</span>פסיקה: ראשונים, שולחן ערוך ונושאי כליו</a></li><li><a href="#s5"><span class="tn">ה</span>מתי מותר ומתי לא: לכתחילה ובדיעבד</a></li><li><a href="#s6"><span class="tn">ו</span>פרטי דינים</a></li><li><a href="#s7"><span class="tn">ז</span>פוסקים אחרונים ומעשיים</a></li><li><a href="#s8"><span class="tn">ח</span>שינויי נוסחאות בברכת הביננו</a></li><li><a href="#s9"><span class="tn">ט</span>סיכום מהיר</a></li><li><a href="#s10"><span class="tn">י</span>מקורות</a></li><li><a href="#s11"><span class="tn">יא</span>המקור המרכזי: שו"ת פעולת צדיק חלק ג' סימן ע"ג</a></li><li><a href="#s12"><span class="tn">יב</span>שיטת הקומרנא</a></li><li><a href="#s13"><span class="tn">יג</span>סדר העדיפויות</a></li><li><a href="#s14"><span class="tn">יד</span>סוף דבר</a></li></ol></nav>
+<nav class="toc" aria-label="תוכן העניינים"><p class="tt">תוכן העניינים</p><ol><li><a href="#s1"><span class="tn">א</span>מהי תפילת הביננו</a></li><li><a href="#s2"><span class="tn">ב</span>המקור בחז"ל</a></li><li><a href="#s3"><span class="tn">ג</span>טעם התקנה ולמה זה טוב</a></li><li><a href="#s4"><span class="tn">ד</span>פסיקה: ראשונים, שולחן ערוך ונושאי כליו</a></li><li><a href="#s5"><span class="tn">ה</span>מתי מותר ומתי לא: לכתחילה ובדיעבד</a></li><li><a href="#s6"><span class="tn">ו</span>פרטי דינים</a></li><li><a href="#s7"><span class="tn">ז</span>פוסקים אחרונים ומעשיים</a></li><li><a href="#s8"><span class="tn">ח</span>שינויי נוסחאות בברכת הביננו</a></li><li><a href="#s9"><span class="tn">ט</span>סיכום מהיר</a></li><li><a href="#s10"><span class="tn">י</span>מקורות</a></li><li><a href="#s11"><span class="tn">יא</span>שו"ת פעולת צדיק חלק ג' סימן ע"ג</a></li><li><a href="#s12"><span class="tn">יב</span>שיטת הקומרנא</a></li><li><a href="#s13"><span class="tn">יג</span>סדר העדיפויות</a></li><li><a href="#s14"><span class="tn">יד</span>סוף דבר</a></li></ol></nav>
 <main>
 <section class="ch" id="s1"><h2><span class="num">א</span><span class="ht">מהי תפילת הביננו</span></h2>
-<p>הביננו היא תפילת עמידה מקוצרת לשעת הדחק (כך לרוב; האור זרוע, הפוסק כרבי יהושע, אינו מצריך שעת הדחק): אומרים את שלוש הברכות הראשונות כרגיל, במקום שלוש עשרה הברכות האמצעיות אומרים ברכה אחת קצרה שכוללת את כולן, ואחריה שלוש הברכות האחרונות כרגיל. סך הכל שבע ברכות במקום תשע עשרה.</p>
-<p>מי שהתפלל הביננו כדין יצא ידי חובת תפילה, ואינו צריך לחזור ולהתפלל כשמגיע לביתו (שולחן ערוך אורח חיים קי, א). בזה היא שונה מ"תפילה קצרה" (צרכי עמך מרובים), שאינה פוטרת מחובת תפילה (שם, ג).</p>
+<p>הביננו היא תפילת עמידה מקוצרת לשעת הדחק (כך לרוב; ה<a class="wk" href="https://he.wikipedia.org/w/index.php?title=Special:Search&amp;go=Go&amp;search=%D7%90%D7%95%D7%A8%20%D7%96%D7%A8%D7%95%D7%A2%20%28%D7%A1%D7%A4%D7%A8%29" rel="noopener" target="_blank" title="ויקיפדיה: אור זרוע (ספר)">אור זרוע</a>, הפוסק כרבי יהושע, אינו מצריך שעת הדחק): אומרים את שלוש הברכות הראשונות כרגיל, במקום שלוש עשרה הברכות האמצעיות אומרים ברכה אחת קצרה שכוללת את כולן, ואחריה שלוש הברכות האחרונות כרגיל. סך הכל שבע ברכות במקום תשע עשרה.</p>
+<p>מי שהתפלל הביננו כדין יצא ידי חובת תפילה, ואינו צריך לחזור ולהתפלל כשמגיע לביתו (<a class="wk" href="https://he.wikipedia.org/w/index.php?title=Special:Search&amp;go=Go&amp;search=%D7%A9%D7%95%D7%9C%D7%97%D7%9F%20%D7%A2%D7%A8%D7%95%D7%9A" rel="noopener" target="_blank" title="ויקיפדיה: שולחן ערוך">שולחן ערוך</a> אורח חיים קי, א). בזה היא שונה מ"תפילה קצרה" (צרכי עמך מרובים), שאינה פוטרת מחובת תפילה (שם, ג).</p>
 <p><strong>המבנה:</strong></p>
 <ol>
 <li>שלוש ראשונות: אבות, גבורות, קדושת ה'.</li>
@@ -93,21 +103,21 @@ footer .back{display:inline-block;margin-bottom:14px;padding:12px 22px;border-ra
 </ol>
 </section><section class="ch" id="s2"><h2><span class="num">ב</span><span class="ht">המקור בחז"ל</span></h2>
 <p>הביננו היא נוסח שמואל ל"מעין שמונה עשרה" שבמשנה, ונמצאת בשני התלמודים בנוסחים שונים.</p>
-<p><strong>המשנה</strong> (<a href="https://www.sefaria.org.il/Mishnah_Berakhot.4.3?lang=he" rel="noopener" target="_blank">ברכות ד, ג</a>): רבן גמליאל אומר בכל יום מתפלל אדם שמונה עשרה, רבי יהושע אומר מעין שמונה עשרה, ורבי עקיבא אומר אם שגורה תפילתו בפיו מתפלל שמונה עשרה ואם לאו מעין שמונה עשרה.</p>
-<p><strong>הבבלי</strong> (<a href="https://www.sefaria.org.il/Berakhot.29a?lang=he" rel="noopener" target="_blank">ברכות כט עמוד א</a>):</p>
+<p><strong>המשנה</strong> (<a href="https://www.sefaria.org.il/Mishnah_Berakhot.4.3?lang=he" rel="noopener" target="_blank">ברכות ד, ג</a>): <a class="wk" href="https://he.wikipedia.org/w/index.php?title=Special:Search&amp;go=Go&amp;search=%D7%A8%D7%91%D7%9F%20%D7%92%D7%9E%D7%9C%D7%99%D7%90%D7%9C%20%D7%93%D7%99%D7%91%D7%A0%D7%94" rel="noopener" target="_blank" title="ויקיפדיה: רבן גמליאל דיבנה">רבן גמליאל</a> אומר בכל יום מתפלל אדם שמונה עשרה, רבי יהושע אומר מעין שמונה עשרה, ורבי עקיבא אומר אם שגורה תפילתו בפיו מתפלל שמונה עשרה ואם לאו מעין שמונה עשרה.</p>
+<p><strong><a class="wk" href="https://he.wikipedia.org/w/index.php?title=Special:Search&amp;go=Go&amp;search=%D7%AA%D7%9C%D7%9E%D7%95%D7%93%20%D7%91%D7%91%D7%9C%D7%99" rel="noopener" target="_blank" title="ויקיפדיה: תלמוד בבלי">הבבלי</a></strong> (<a href="https://www.sefaria.org.il/Berakhot.29a?lang=he" rel="noopener" target="_blank">ברכות כט עמוד א</a>):</p>
 <ul>
 <li>רב מפרש "מעין כל ברכה וברכה" (קיצור של כל ברכה בנפרד). שמואל מפרש: נוסח "הביננו" הכולל את כל האמצעיות בברכה אחת.</li>
-<li>"לייט עלה אביי אמאן דמצלי הביננו" (אביי קילל את מי שמתפלל הביננו).</li>
+<li>"לייט עלה <a class="wk" href="https://he.wikipedia.org/w/index.php?title=Special:Search&amp;go=Go&amp;search=%D7%90%D7%91%D7%99%D7%99" rel="noopener" target="_blank" title="ויקיפדיה: אביי">אביי</a> אמאן דמצלי הביננו" (אביי קילל את מי שמתפלל הביננו).</li>
 <li>רב נחמן בשם שמואל: כל השנה מתפללים הביננו חוץ ממוצאי שבת ויום טוב, בגלל ההבדלה ב"חונן הדעת". מר זוטרא מקשה "ונכללה מכלל", ונשאר בקשיא.</li>
 <li>רב ביבי בר אביי: חוץ מימות הגשמים, בגלל השאלה בברכת השנים. כאן התירוץ: "אתי לאטרודי" (יתבלבל), כי זה באמצע התפילה ולא בתחילתה.</li>
 </ul>
-<p><strong>הירושלמי</strong> (<a href="https://www.sefaria.org.il/Jerusalem_Talmud_Berakhot.4.3?lang=he" rel="noopener" target="_blank">ברכות ד, ג</a>): רב אומר סוף כל ברכה, ושמואל אומר ראש כל ברכה. נוסח שמואל קצר יותר ובנוי כרשימת ראשי ברכות ("הביננו, רצה תשובתנו, סלח לנו, גאלנו, רפא חליינו, ברך שנותינו"), ורבי חגי מוסיף: בגשמים "בגשמי ברכה" ובקיץ "בטללי ברכה". כלומר לירושלמי אפשר להזכיר גשמים בתוך הביננו. בסוף אומרים "ברוך ה' כי שמע קול תחנוני".</p>
+<p><strong><a class="wk" href="https://he.wikipedia.org/w/index.php?title=Special:Search&amp;go=Go&amp;search=%D7%AA%D7%9C%D7%9E%D7%95%D7%93%20%D7%99%D7%A8%D7%95%D7%A9%D7%9C%D7%9E%D7%99" rel="noopener" target="_blank" title="ויקיפדיה: תלמוד ירושלמי">הירושלמי</a></strong> (<a href="https://www.sefaria.org.il/Jerusalem_Talmud_Berakhot.4.3?lang=he" rel="noopener" target="_blank">ברכות ד, ג</a>): רב אומר סוף כל ברכה, ושמואל אומר ראש כל ברכה. נוסח שמואל קצר יותר ובנוי כרשימת ראשי ברכות ("הביננו, רצה תשובתנו, סלח לנו, גאלנו, רפא חליינו, ברך שנותינו"), ורבי חגי מוסיף: בגשמים "בגשמי ברכה" ובקיץ "בטללי ברכה". כלומר לירושלמי אפשר להזכיר גשמים בתוך הביננו. בסוף אומרים "ברוך ה' כי שמע קול תחנוני".</p>
 </section><section class="ch" id="s3"><h2><span class="num">ג</span><span class="ht">טעם התקנה ולמה זה טוב</span></h2>
 <p>הטעם המרכזי הוא כוונה: עדיף תפילה קצרה בכוונה מתפילה ארוכה בלי כוונה ובחשש הפסקה.</p>
 <ul>
-<li><strong>רמב"ם</strong> (<a href="https://www.sefaria.org.il/Mishneh_Torah,_Prayer_and_the_Priestly_Blessing.2.2?lang=he" rel="noopener" target="_blank">תפילה ב, ב</a>): תפילת שמונה עשרה כשדעתו מכוונת ולשונו ממהרת. אם היה "טרוד ודחוק או שקצרה לשונו" מתפלל הביננו "ויצא ידי חובתו".</li>
-<li><strong>משנה ברורה</strong> (קי, ד): דווקא בגלל שהיא קצרה, אפשר לעמוד ולכוון בה, בניגוד לשמונה עשרה שבדרך מותר לאומרה בהליכה.</li>
-<li><strong>ערוך השולחן</strong> (קי, ו): בזמנם כיוונו הרבה ולכן תיקנו הביננו למי שלא יוכל לכוון. ומוסיף: "ומהנכון היה להרגיל לאנשי חיל שנחוצים לעבודתם להתפלל הביננו".</li>
+<li><strong><a class="wk" href="https://he.wikipedia.org/w/index.php?title=Special:Search&amp;go=Go&amp;search=%D7%A8%D7%9E%D7%91%22%D7%9D" rel="noopener" target="_blank" title='ויקיפדיה: רמב"ם'>רמב"ם</a></strong> (<a href="https://www.sefaria.org.il/Mishneh_Torah,_Prayer_and_the_Priestly_Blessing.2.2?lang=he" rel="noopener" target="_blank">תפילה ב, ב</a>): תפילת שמונה עשרה כשדעתו מכוונת ולשונו ממהרת. אם היה "טרוד ודחוק או שקצרה לשונו" מתפלל הביננו "ויצא ידי חובתו".</li>
+<li><strong><a class="wk" href="https://he.wikipedia.org/w/index.php?title=Special:Search&amp;go=Go&amp;search=%D7%9E%D7%A9%D7%A0%D7%94%20%D7%91%D7%A8%D7%95%D7%A8%D7%94" rel="noopener" target="_blank" title="ויקיפדיה: משנה ברורה">משנה ברורה</a></strong> (קי, ד): דווקא בגלל שהיא קצרה, אפשר לעמוד ולכוון בה, בניגוד לשמונה עשרה שבדרך מותר לאומרה בהליכה.</li>
+<li><strong><a class="wk" href="https://he.wikipedia.org/w/index.php?title=Special:Search&amp;go=Go&amp;search=%D7%A2%D7%A8%D7%95%D7%9A%20%D7%94%D7%A9%D7%95%D7%9C%D7%97%D7%9F" rel="noopener" target="_blank" title="ויקיפדיה: ערוך השולחן">ערוך השולחן</a></strong> (קי, ו): בזמנם כיוונו הרבה ולכן תיקנו הביננו למי שלא יוכל לכוון. ומוסיף: "ומהנכון היה להרגיל לאנשי חיל שנחוצים לעבודתם להתפלל הביננו".</li>
 </ul>
 <p><strong>מה הביננו מקצרת</strong> - כל ביטוי בנוסח הבבלי מקביל לברכה אמצעית:</p>
 <table>
@@ -172,27 +182,27 @@ footer .back{display:inline-block;margin-bottom:14px;padding:12px 22px;border-ra
 </tr>
 </tbody>
 </table>
-<p>המיפוי לפי ההקבלה המקובלת (רש"י ותוספות ר"י, כפי שמביא ערוך השולחן קי, א). הניקוד בטבלה הוא להמחשה בלבד, הנוסח המדויק ייקבע בשלב הבא.</p>
+<p>המיפוי לפי ההקבלה המקובלת (רש"י ו<a class="wk" href="https://he.wikipedia.org/w/index.php?title=Special:Search&amp;go=Go&amp;search=%D7%91%D7%A2%D7%9C%D7%99%20%D7%94%D7%AA%D7%95%D7%A1%D7%A4%D7%95%D7%AA" rel="noopener" target="_blank" title="ויקיפדיה: בעלי התוספות">תוספות</a> ר"י, כפי שמביא ערוך השולחן קי, א). הניקוד בטבלה הוא להמחשה בלבד, הנוסח המדויק ייקבע בשלב הבא.</p>
 </section><section class="ch" id="s4"><h2><span class="num">ד</span><span class="ht">פסיקה: ראשונים, שולחן ערוך ונושאי כליו</span></h2>
-<p>לדעת רוב הראשונים הלכה כרבי עקיבא וכשמואל: מותר להתפלל הביננו רק בשעת הדחק, ולא בימות הגשמים ובמוצאי שבת ויום טוב.</p>
+<p>לדעת רוב הראשונים הלכה כ<a class="wk" href="https://he.wikipedia.org/w/index.php?title=Special:Search&amp;go=Go&amp;search=%D7%A8%D7%91%D7%99%20%D7%A2%D7%A7%D7%99%D7%91%D7%90" rel="noopener" target="_blank" title="ויקיפדיה: רבי עקיבא">רבי עקיבא</a> וכשמואל: מותר להתפלל הביננו רק בשעת הדחק, ולא בימות הגשמים ובמוצאי שבת ויום טוב.</p>
 <ul>
-<li><strong>רי"ף</strong>: ה"מ בשעת הדחק, אבל שלא בשעת הדחק אין מתפלל הביננו.</li>
+<li><strong><a class="wk" href="https://he.wikipedia.org/w/index.php?title=Special:Search&amp;go=Go&amp;search=%D7%A8%D7%99%22%D7%A3" rel="noopener" target="_blank" title='ויקיפדיה: רי"ף'>רי"ף</a></strong>: ה"מ בשעת הדחק, אבל שלא בשעת הדחק אין מתפלל הביננו.</li>
 <li><strong>סמ"ג והגהות מיימוניות</strong>: קללת אביי היא על מי שמרגיל עצמו בכך תמיד בלי אונס. לתוספות: על מי שמתפלל כך בעיר, אבל בדרך מותר.</li>
 <li><strong>רמב"ם</strong> (<a href="https://www.sefaria.org.il/Mishneh_Torah,_Prayer_and_the_Priestly_Blessing.2.2?lang=he" rel="noopener" target="_blank">תפילה ב, ב-ד</a>): טרוד ודחוק או שקצרה לשונו. "במה דברים אמורים בימות החמה", ולא במוצאי שבתות וימים טובים.</li>
 <li><strong>טור</strong>: בשעת הדחק "כגון שהוא בדרך", וכשיבוא לביתו אינו צריך לחזור.</li>
-<li><strong>אור זרוע</strong> (<a href="https://www.sefaria.org.il/Ohr_Zarua%2C_Volume_I.90?lang=he" rel="noopener" target="_blank">חלק א, סימן צ</a>): פוסק <strong>כרבי יהושע</strong>, שמתפללים מעין שמונה עשרה גם כשהתפילה שגורה בפיו. ראייתו מלשון האמוראים "כל השנה כולה מתפלל אדם הביננו". הוא מוציא את ימות הגשמים (כרב ביבי בר אביי), ואינו מקבל את ההוצאה של מוצאי שבת ויום טוב, כי היא נשארה בקושיא. עם זאת כתב שהאומר מעין שמונה עשרה כרב, קיצור של כל ברכה, "עביד שפיר טפי", משום שאביי קילל את המתפלל הביננו.</li>
+<li><strong>אור זרוע</strong> (<a href="https://www.sefaria.org.il/Ohr_Zarua%2C_Volume_I.90?lang=he" rel="noopener" target="_blank">חלק א, סימן צ</a>): פוסק <strong>כ<a class="wk" href="https://he.wikipedia.org/w/index.php?title=Special:Search&amp;go=Go&amp;search=%D7%A8%D7%91%D7%99%20%D7%99%D7%94%D7%95%D7%A9%D7%A2%20%D7%91%D7%9F%20%D7%97%D7%A0%D7%A0%D7%99%D7%94" rel="noopener" target="_blank" title="ויקיפדיה: רבי יהושע בן חנניה">רבי יהושע</a></strong>, שמתפללים מעין שמונה עשרה גם כשהתפילה שגורה בפיו. ראייתו מלשון האמוראים "כל השנה כולה מתפלל אדם הביננו". הוא מוציא את ימות הגשמים (כרב ביבי בר אביי), ואינו מקבל את ההוצאה של מוצאי שבת ויום טוב, כי היא נשארה בקושיא. עם זאת כתב שהאומר מעין שמונה עשרה כרב, קיצור של כל ברכה, "עביד שפיר טפי", משום שאביי קילל את המתפלל הביננו.</li>
 <li><strong>שולחן ערוך</strong> (<a href="https://www.sefaria.org.il/Shulchan_Arukh,_Orach_Chayim.110.1?lang=he" rel="noopener" target="_blank">אורח חיים קי, א</a>): בשעת הדחק, כגון בדרך וירא שיפסיקוהו, או במקום טרוד שלא יוכל לכוון בתפילה ארוכה. אומרה מעומד, אינו חוזר בביתו, ולא בימות הגשמים, מוצאי שבת ויום טוב.</li>
 <li><strong>משנה ברורה</strong> (<a href="https://www.sefaria.org.il/Mishnah_Berurah.110.1?lang=he" rel="noopener" target="_blank">קי, א-ז</a>): שלא בשעת הדחק בדיעבד יצא (והאליה רבה מחמיר). אם הזמן עובר מותר לכתחילה (בקיץ). בדרך בלי חשש הפסקה עדיפה תפילת שמונה עשרה בהליכה או בישיבה.</li>
-<li><strong>ביאור הלכה</strong> (קי, א): כהיום אין נוהגים להתפלל הביננו מחמת טרדה, כי חוששים שגם בשבע לא נכוון, וכי אם נקצר מחמת טרדה לא נתפלל לעולם תפילה שלמה. מביא את רבי עקיבא איגר: במוצאי שבת כשהשעה עוברת, ייתכן שעדיף הביננו בלי הבדלה מלא להתפלל כלל (רבי עקיבא איגר מסתפק בזה, ומסיים "וצ"ע לדינא").</li>
+<li><strong><a class="wk" href="https://he.wikipedia.org/w/index.php?title=Special:Search&amp;go=Go&amp;search=%D7%91%D7%99%D7%90%D7%95%D7%A8%20%D7%94%D7%9C%D7%9B%D7%94" rel="noopener" target="_blank" title="ויקיפדיה: ביאור הלכה">ביאור הלכה</a></strong> (קי, א): כהיום אין נוהגים להתפלל הביננו מחמת טרדה, כי חוששים שגם בשבע לא נכוון, וכי אם נקצר מחמת טרדה לא נתפלל לעולם תפילה שלמה. מביא את <a class="wk" href="https://he.wikipedia.org/w/index.php?title=Special:Search&amp;go=Go&amp;search=%D7%A2%D7%A7%D7%99%D7%91%D7%90%20%D7%90%D7%99%D7%92%D7%A8" rel="noopener" target="_blank" title="ויקיפדיה: עקיבא איגר">רבי עקיבא איגר</a>: במוצאי שבת כשהשעה עוברת, ייתכן שעדיף הביננו בלי הבדלה מלא להתפלל כלל (רבי עקיבא איגר מסתפק בזה, ומסיים "וצ"ע לדינא").</li>
 <li><strong>ערוך השולחן</strong> (<a href="https://www.sefaria.org.il/Arukh_HaShulchan,_Orach_Chaim.110?lang=he" rel="noopener" target="_blank">קי</a>): שלא בשעת הדחק עיקר שיצא. בזמנו לא שמע מי שמתפלל הביננו, אך ממליץ להרגיל בה אנשי חיל.</li>
-<li><strong>כף החיים</strong> ו<strong>ילקוט יוסף</strong> (קי, א): לא נוהגים לאומרה בזמננו, בין השאר מפני ריבוי נוסחאות. נוסע שיכול לכוון בישיבה יעדיף שמונה עשרה בישיבה.</li>
+<li><strong><a class="wk" href="https://he.wikipedia.org/w/index.php?title=Special:Search&amp;go=Go&amp;search=%D7%9B%D7%A3%20%D7%94%D7%97%D7%99%D7%99%D7%9D%20%28%D7%A1%D7%A4%D7%A8%29" rel="noopener" target="_blank" title="ויקיפדיה: כף החיים (ספר)">כף החיים</a></strong> ו<strong><a class="wk" href="https://he.wikipedia.org/w/index.php?title=Special:Search&amp;go=Go&amp;search=%D7%99%D7%9C%D7%A7%D7%95%D7%98%20%D7%99%D7%95%D7%A1%D7%A3" rel="noopener" target="_blank" title="ויקיפדיה: ילקוט יוסף">ילקוט יוסף</a></strong> (קי, א): לא נוהגים לאומרה בזמננו, בין השאר מפני ריבוי נוסחאות. נוסע שיכול לכוון בישיבה יעדיף שמונה עשרה בישיבה.</li>
 </ul>
 </section><section class="ch" id="s5"><h2><span class="num">ה</span><span class="ht">מתי מותר ומתי לא: לכתחילה ובדיעבד</span></h2>
 <p><strong>מותר לכתחילה (שעת הדחק, בימות החמה):</strong></p>
 <ul>
 <li>בדרך, כשחושש שעוברי דרכים יפסיקוהו (שולחן ערוך קי, א; משנה ברורה סעיף קטן ב).</li>
 <li>במקום טרוד, כשלא יוכל לכוון בתפילה ארוכה (שם).</li>
-<li>כשזמן התפילה עומד לעבור (משנה ברורה סעיף קטן א בשם האחרונים; מגן אברהם בשם כנסת הגדולה).</li>
+<li>כשזמן התפילה עומד לעבור (משנה ברורה סעיף קטן א בשם האחרונים; <a class="wk" href="https://he.wikipedia.org/w/index.php?title=Special:Search&amp;go=Go&amp;search=%D7%9E%D7%92%D7%9F%20%D7%90%D7%91%D7%A8%D7%94%D7%9D" rel="noopener" target="_blank" title="ויקיפדיה: מגן אברהם">מגן אברהם</a> בשם כנסת הגדולה).</li>
 <li>חולה (ביאור הלכה; גשר החיים, כפי שמובא בצהר).</li>
 <li>פועלים שבעל הבית מקפיד על זמנם (שולחן ערוך קי, ב). בזמננו אין מקפידים ומתפללים שמונה עשרה.</li>
 </ul>
@@ -205,14 +215,14 @@ footer .back{display:inline-block;margin-bottom:14px;padding:12px 22px;border-ra
 <p><strong>בדיעבד:</strong></p>
 <ul>
 <li>התפלל שלא בשעת הדחק: יצא (משנה ברורה סעיף קטן א; ערוך השולחן ו). האליה רבה מחמיר.</li>
-<li>התפלל בימות הגשמים או במוצאי שבת: הפרי מגדים מסתפק שלא יצא אף אם כלל את ההוספה (משנה ברורה סעיף קטן ה). כף החיים: יצא.</li>
+<li>התפלל בימות הגשמים או במוצאי שבת: ה<a class="wk" href="https://he.wikipedia.org/w/index.php?title=Special:Search&amp;go=Go&amp;search=%D7%A4%D7%A8%D7%99%20%D7%9E%D7%92%D7%93%D7%99%D7%9D" rel="noopener" target="_blank" title="ויקיפדיה: פרי מגדים">פרי מגדים</a> מסתפק שלא יצא אף אם כלל את ההוספה (משנה ברורה סעיף קטן ה). כף החיים: יצא.</li>
 <li>התפלל בישיבה: הפרי מגדים מסתפק אם צריך לחזור ולהתפלל מעומד (משנה ברורה סעיף קטן ד).</li>
 </ul>
 <p><strong>המחלוקת על ימות הגשמים ומוצאי שבת כשמובטח שלא יטעה:</strong></p>
 <ul>
-<li><strong>מקילים</strong>: <a href="https://www.sefaria.org/Kessef_Mishneh_on_Mishneh_Torah,_Prayer_and_the_Priestly_Blessing.2.4?lang=he" rel="noopener" target="_blank">רבנו מנוח (מנרבונה, בעל ספר המנוחה) שהביא הכסף משנה</a> (הל' תפילה פ"ב הל"ד), המאירי, והמהרי"ץ (בעקבות הכסף משנה, ראו בסוף המסמך). כך גם הרב קופמן (הצבא כהלכה) בשם הגר"ש דבליצקי, ובצהר לחולה.</li>
+<li><strong>מקילים</strong>: <a href="https://www.sefaria.org/Kessef_Mishneh_on_Mishneh_Torah,_Prayer_and_the_Priestly_Blessing.2.4?lang=he" rel="noopener" target="_blank">רבנו מנוח (מנרבונה, בעל ספר המנוחה) שהביא הכסף משנה</a> (הל' תפילה פ"ב הל"ד), המאירי, והמהרי"ץ (בעקבות ה<a class="wk" href="https://he.wikipedia.org/w/index.php?title=Special:Search&amp;go=Go&amp;search=%D7%9B%D7%A1%D7%A3%20%D7%9E%D7%A9%D7%A0%D7%94" rel="noopener" target="_blank" title="ויקיפדיה: כסף משנה">כסף משנה</a>, ראו בסוף המסמך). כך גם הרב קופמן (הצבא כהלכה) בשם הגר"ש דבליצקי, ובצהר לחולה.</li>
 <li><strong>מחמירים</strong>: שולחן ערוך, משנה ברורה, פרי מגדים.</li>
-<li><strong>דרך שלישית</strong> (חיי אדם כד, משנה ברורה סעיף קטן ו): בחולה או שעת דחק גדול, לקצר כל אחת מתשע עשרה הברכות (כשיטת רב), וכך אפשר לכלול שאלה והבדלה. זו "שמונה עשרה קצרה".</li>
+<li><strong>דרך שלישית</strong> (<a class="wk" href="https://he.wikipedia.org/w/index.php?title=Special:Search&amp;go=Go&amp;search=%D7%97%D7%99%D7%99%20%D7%90%D7%93%D7%9D" rel="noopener" target="_blank" title="ויקיפדיה: חיי אדם">חיי אדם</a> כד, משנה ברורה סעיף קטן ו): בחולה או שעת דחק גדול, לקצר כל אחת מתשע עשרה הברכות (כשיטת רב), וכך אפשר לכלול שאלה והבדלה. זו "שמונה עשרה קצרה".</li>
 </ul>
 </section><section class="ch" id="s6"><h2><span class="num">ו</span><span class="ht">פרטי דינים</span></h2>
 <ul>
@@ -233,7 +243,7 @@ footer .back{display:inline-block;margin-bottom:14px;padding:12px 22px;border-ra
 <ul>
 <li><strong>הרב גיא מזוז, רב פיקוד העורף</strong> (<a href="https://asif.co.il/wp-content/uploads/2025/11/mach-357-364.pdf" rel="noopener" target="_blank">מחניך, "תפילה קצרה ותפילת הביננו"</a>): סקירה מקיפה. מסכם שהאחרונים נמנעים, והרב גורן והרב קופמן מתירים לחייל בשעת דחק גדול.</li>
 <li><strong>הרב שלמה גורן</strong> (משיב מלחמה; סידור לחייל): חייל ביחידת סיור שאין לו אפשרות לתפילה מלאה יאמר הביננו.</li>
-<li><strong>הרבנות הצבאית</strong>: "תורת המחנה" א, הלכות קיצור התפילה בשעת דחק, פרק ב, ו"סדר תפילות לשעת הדחק". [לא הצלחתי לפתוח את שני הדפים: הכתובת ארוכה מדי לכלי שלי. כדאי לשלוח צילום מסך או קובץ.]</li>
+<li><strong><a class="wk" href="https://he.wikipedia.org/w/index.php?title=Special:Search&amp;go=Go&amp;search=%D7%94%D7%A8%D7%91%D7%A0%D7%95%D7%AA%20%D7%94%D7%A6%D7%91%D7%90%D7%99%D7%AA" rel="noopener" target="_blank" title="ויקיפדיה: הרבנות הצבאית">הרבנות הצבאית</a></strong>: "תורת המחנה" א, הלכות קיצור התפילה בשעת דחק, פרק ב, ו"סדר תפילות לשעת הדחק". [לא הצלחתי לפתוח את שני הדפים: הכתובת ארוכה מדי לכלי שלי. כדאי לשלוח צילום מסך או קובץ.]</li>
 <li><strong>צהר, תפילה לחולה תשוש</strong> (<a href="https://ad120.tzohar.org.il/articles/%D7%A1%D7%93%D7%A8-%D7%AA%D7%A4%D7%99%D7%9C%D7%94-%D7%95%D7%91%D7%A8%D7%9B%D7%AA-%D7%94%D7%9E%D7%96%D7%95%D7%9F-%D7%9C%D7%97%D7%95%D7%9C%D7%94-%D7%AA%D7%A9%D7%95%D7%A9/" rel="noopener" target="_blank">עד 120</a>): סדר עדיפויות: הביננו, שמונה עשרה מקוצרת (בחורף ובמוצאי שבת), תפילה קצרה, תפילה במחשבה. לפי גשר החיים, חולה שבטוח שיזכור רשאי לומר הביננו גם בחורף ובמוצאי שבת.</li>
 <li><strong>הרב אורי פישר</strong> (<a href="https://ori-fisher.com/%D7%AA%D7%A4%D7%99%D7%9C%D7%AA-%D7%94%D7%91%D7%99%D7%A0%D7%A0%D7%95/" rel="noopener" target="_blank">תפילת הביננו</a>): סיכום מסודר של הסוגיה. מביא את הרשב"א ורי"צ גיאת שמתירים לכלול הבדלה, ואת רבנו יונה שמתיר גם בעיר במקום טרוד.</li>
 <li><strong>כיפה, הרב גלעד שטראוס</strong> (<a href="https://www.kipa.co.il/%D7%A9%D7%90%D7%9C-%D7%90%D7%AA-%D7%94%D7%A8%D7%91/1151166-1/" rel="noopener" target="_blank">שאל את הרב</a>): תשובה קצרה למתחילים. הביננו אינה תפילה נוספת, אלא תחליף לעמידה בשעת דחק.</li>
@@ -375,7 +385,7 @@ footer .back{display:inline-block;margin-bottom:14px;padding:12px 22px;border-ra
 <li><a href="https://asif.co.il/wp-content/uploads/2025/11/mach-357-364.pdf" rel="noopener" target="_blank">הרב גיא מזוז, מחניך</a> · <a href="https://ad120.tzohar.org.il/articles/%D7%A1%D7%93%D7%A8-%D7%AA%D7%A4%D7%99%D7%9C%D7%94-%D7%95%D7%91%D7%A8%D7%9B%D7%AA-%D7%94%D7%9E%D7%96%D7%95%D7%9F-%D7%9C%D7%97%D7%95%D7%9C%D7%94-%D7%AA%D7%A9%D7%95%D7%A9/" rel="noopener" target="_blank">צהר, עד 120</a> · <a href="https://ori-fisher.com/%D7%AA%D7%A4%D7%99%D7%9C%D7%AA-%D7%94%D7%91%D7%99%D7%A0%D7%A0%D7%95/" rel="noopener" target="_blank">הרב אורי פישר</a> · <a href="https://www.yeshiva.org.il/wiki/index.php/%D7%9E%D7%99%D7%A7%D7%A8%D7%95%D7%A4%D7%93%D7%99%D7%94_%D7%AA%D7%9C%D7%9E%D7%95%D7%93%D7%99%D7%AA:%D7%94%D7%91%D7%99%D7%A0%D7%A0%D7%95" rel="noopener" target="_blank">מיקרופדיה תלמודית</a> · <a href="https://www.kipa.co.il/%D7%A9%D7%90%D7%9C-%D7%90%D7%AA-%D7%94%D7%A8%D7%91/1151166-1/" rel="noopener" target="_blank">כיפה</a> · <a href="https://www.hidabroot.org/article/1213153" rel="noopener" target="_blank">הידברות</a> (סיפור, ללא הלכה למעשה)</li>
 </ul>
 <p><strong>לא נפתחו (צריך צילום מסך או קובץ):</strong> שני דפי הרבנות הצבאית, דעת, חבל נחלתו כו, ג (ויקיטקסט), תורה לשמה (PDF), המכלול, ויקיפדיה, חיבורים, עציון.</p>
-</section><section class="ch feature" id="s11"><h2><span class="num">יא</span><span class="ht">המקור המרכזי: שו"ת פעולת צדיק חלק ג' סימן ע"ג</span></h2>
+</section><section class="ch feature" id="s11"><h2><span class="num">יא</span><span class="ht">שו"ת פעולת צדיק חלק ג' סימן ע"ג</span></h2>
 <p>המהרי"ץ מוסיף על הרמב"ם דרך ביניים: כשהשעה אינה דחוקה כל כך, אומרים את כל תשע עשרה הברכות, ומכל ברכה רק את פתיחתה וחתימתה. כך מברכים את ה' בכל ברכה, ואפשר להוסיף "ותן טל" וההבדלה, מה שאי אפשר בהביננו לדעת הרמב"ם.</p>
 <p><strong>המחבר:</strong> <a href="https://he.wikipedia.org/wiki/%D7%99%D7%97%D7%99%D7%90_%D7%A6%D7%90%D7%9C%D7%97" rel="noopener" target="_blank">מהרי"ץ, הרב יחיא בן יוסף צאלח</a> (ה'תע"ד-ה'תקס"ה, 1713-1805), אב בית הדין הגדול בצנעא ומגדולי חכמי תימן. בצעירותו נטה לשולחן ערוך, ואחר כך חזר לפסוק בעיקר כרמב"ם ומנהגי תימן. סידורו "תכלאל עץ חיים" הוא בסיס נוסח הבלדי. שו"ת "פעולת צדיק" הוא גולת הכותרת של חיבוריו, בשלושה חלקים.</p>
 <p><strong>הספר:</strong> <a href="https://www.hebrewbooks.org/1718" rel="noopener" target="_blank">פעולת צדיק חלק ג, HebrewBooks</a> (תל אביב תשכ"ה, 223 עמודים). סימן ע"ג בעמוד ל"ט בספר, <a href="https://hebrewbooks.org/pdfpager.aspx?req=1718&amp;pgnum=50" rel="noopener" target="_blank">עמוד 50 בקובץ</a>.</p>
@@ -415,7 +425,7 @@ footer .back{display:inline-block;margin-bottom:14px;padding:12px 22px;border-ra
 <p>שלוש דרגות, מן העדיף אל הפחות:</p>
 <ol>
 <li><strong>שמונה עשרה שלמה.</strong> כך מתפללים לכתחילה. ומי שאינו יכול לעמוד, כגון ההולך בדרך, יתפלל שמונה עשרה שלמה בהליכה או בישיבה, ולא הביננו (<a href="https://www.sefaria.org/Mishnah_Berurah.110.2-4?lang=he" rel="noopener" target="_blank">משנה ברורה קי, ב ו-ד</a>).</li>
-<li><strong>מעין כל ברכה וברכה.</strong> כשהשעה דחוקה: כל תשע עשרה הברכות בקיצור, מכל ברכה פתיחתה וחתימתה. זו עדיפה מהביננו, שמספר הברכות שלם ואין מדלג על אף ברכה (<a href="https://hebrewbooks.org/pdfpager.aspx?req=1718&amp;pgnum=50" rel="noopener" target="_blank">מהרי"ץ</a> בשם רבותיו). וכן הכריע הקומרנא בזר זהב, שבזמן הזה אין מתפללים הביננו כלל, אלא מעין כל ברכה (שלחן הטהור קי). ואפשר לאומרה גם בימות הגשמים ובמוצאי שבת, שכל בקשה נאמרת במקומה (<a href="https://www.sefaria.org/Chayyei_Adam.24.31?lang=he" rel="noopener" target="_blank">חיי אדם כד, לא</a>).</li>
+<li><strong>מעין כל ברכה וברכה.</strong> כשהשעה דחוקה: כל תשע עשרה הברכות בקיצור, מכל ברכה פתיחתה וחתימתה. זו עדיפה מהביננו, שמספר הברכות שלם ואין מדלג על אף ברכה (<a href="https://hebrewbooks.org/pdfpager.aspx?req=1718&amp;pgnum=50" rel="noopener" target="_blank">מהרי"ץ</a> בשם רבותיו). וכן הכריע הקומרנא בזר זהב, שבזמן הזה אין מתפללים הביננו כלל, אלא מעין כל ברכה (<a class="wk" href="https://he.wikipedia.org/w/index.php?title=Special:Search&amp;go=Go&amp;search=%D7%A9%D7%9C%D7%97%D7%9F%20%D7%94%D7%98%D7%94%D7%95%D7%A8" rel="noopener" target="_blank" title="ויקיפדיה: שלחן הטהור">שלחן הטהור</a> קי). ואפשר לאומרה גם בימות הגשמים ובמוצאי שבת, שכל בקשה נאמרת במקומה (<a href="https://www.sefaria.org/Chayyei_Adam.24.31?lang=he" rel="noopener" target="_blank">חיי אדם כד, לא</a>).</li>
 <li><strong>הביננו.</strong> בשעת הדחק ממש: שבע ברכות בלבד. יתפלל בעמידה ולא בישיבה, ויוצא ידי חובה. שלא בשעת הדחק אסור לכתחילה, ובדיעבד יצא.</li>
 </ol>
 </section><section class="ch coda" id="s14"><h2><span class="num">יד</span><span class="ht">סוף דבר</span></h2>
@@ -424,6 +434,35 @@ footer .back{display:inline-block;margin-bottom:14px;padding:12px 22px;border-ra
 <footer><a class="back" href="../">חזרה לסידור הביננו</a><br>סידור קצר · <a href="https://github.com/YisYov/short-siddur" target="_blank" rel="noopener">קוד פתוח</a></footer>
 <a class="up" href="#" aria-label="לראש הדף">↑</a>
 <script>
+
+document.querySelectorAll('main a[href*="sefaria.org"]').forEach(a=>{
+ a.classList.add('sf');a.setAttribute('aria-expanded','false');a.title='נפתח כאן. לחיצה נוספת סוגרת';
+ a.addEventListener('click',async e=>{
+  if(!location.protocol.startsWith('http'))return;
+  e.preventDefault();
+  const host=a.closest('p,li,td,blockquote');const anchor=host.closest('table')?host.closest('.tw'):host;
+  const old=anchor.nextElementSibling;
+  if(old&&old.classList.contains('sbx')){const same=old.dataset.u===a.href;old.remove();document.querySelectorAll('a.sf[aria-expanded=true]').forEach(x=>x.setAttribute('aria-expanded','false'));if(same)return}
+  const u=new URL(a.href);const ref=decodeURIComponent(u.pathname.slice(1));
+  const box=document.createElement('div');box.className='sbx';box.dataset.u=a.href;box.setAttribute('role','region');
+  const h=document.createElement('div');h.className='h';
+  const t=document.createElement('span');t.textContent=a.textContent+' · טוען...';
+  const x=document.createElement('button');x.className='x';x.textContent='✕';x.setAttribute('aria-label','סגור');x.onclick=()=>{box.remove();a.setAttribute('aria-expanded','false');a.focus()};
+  h.append(t,x);box.append(h);anchor.after(box);a.setAttribute('aria-expanded','true');
+  try{
+   const r=await fetch('https://www.sefaria.org/api/v3/texts/'+encodeURIComponent(ref)+'?version=hebrew&return_format=text_only');
+   const d=await r.json();const v=(d.versions||[])[0];
+   const flat=y=>Array.isArray(y)?y.flatMap(flat):[y];
+   const parts=v?flat(v.text).filter(Boolean):[];
+   if(!parts.length)throw 0;
+   t.textContent=d.heRef||a.textContent;
+   parts.forEach(p=>{const q=document.createElement('p');q.textContent=String(p).replace(/\s+/g,' ').trim();box.append(q)});
+   if(v.versionTitle){const s=document.createElement('p');s.className='ft';s.style.color='var(--mut)';s.textContent='מהדורה: '+v.versionTitle;box.append(s)}
+  }catch(_){t.textContent=a.textContent+' · לא נטען כאן'}
+  const l=document.createElement('a');l.href=a.href;l.target='_blank';l.rel='noopener';l.textContent='לפתוח בספריא';
+  const f=document.createElement('p');f.className='ft';f.append(l);box.append(f);
+ });
+});
 const up=document.querySelector('.up');addEventListener('scroll',()=>up.classList.toggle('on',scrollY>900),{passive:true});
 if('serviceWorker' in navigator){window.addEventListener('load',()=>{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});navigator.serviceWorker.register('../../sw.js').catch(()=>{})})}
 </script>

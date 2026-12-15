@@ -49,7 +49,7 @@ def sec_by(title_part):
         if title_part in s.h2.get_text(): return s
 
 # מקור מרכזי: הטקסט של מהרי"ץ בגופן הסידור
-s = sec_by('המקור המרכזי')
+s = sec_by('פעולת צדיק')
 if s:
     s['class'] = ['ch', 'feature']
     h3 = s.find('h3')
@@ -96,6 +96,43 @@ if s: s['class'] = ['ch', 'coda']
 for t in soup.find_all('table'):
     w = soup.new_tag('div', **{'class': 'tw'}); t.wrap(w)
 
+
+# קישורים לוויקיפדיה: הופעה ראשונה בדף בלבד, לא בכותרות, לא בתוך קישור ולא בציטוט מקור
+WIKI = [
+ (r'רי"ף', 'רי"ף'), (r'רמב"ם', 'רמב"ם'), (r'רא"ש', 'רבנו אשר בן יחיאל'),
+ (r'שולחן ערוך', 'שולחן ערוך'), (r'בית יוסף', 'בית יוסף (ספר)'), (r'כסף משנה', 'כסף משנה'),
+ (r'משנה ברורה', 'משנה ברורה'), (r'ביאור הלכה', 'ביאור הלכה'), (r'מגן אברהם', 'מגן אברהם'),
+ (r'חיי אדם', 'חיי אדם'), (r'ערוך השולחן', 'ערוך השולחן'), (r'כף החיים', 'כף החיים (ספר)'),
+ (r'ילקוט יוסף', 'ילקוט יוסף'), (r'פרי מגדים', 'פרי מגדים'), (r'מאירי', 'מנחם המאירי'),
+ (r'אור זרוע', 'אור זרוע (ספר)'), (r'רבי עקיבא איגר|רע"א', 'עקיבא איגר'), (r'ט"ז', 'טורי זהב'),
+ (r'תוספות', 'בעלי התוספות'), (r'רש"י', 'רש"י'), (r'רבן גמליאל', 'רבן גמליאל דיבנה'),
+ (r'רבי יהושע', 'רבי יהושע בן חנניה'), (r'רבי עקיבא(?! איגר)', 'רבי עקיבא'), (r'אביי', 'אביי'),
+ (r'הטור|ארבעה טורים', 'ארבעה טורים'), (r'תלמוד הבבלי|הבבלי', 'תלמוד בבלי'), (r'תלמוד הירושלמי|הירושלמי', 'תלמוד ירושלמי'),
+ (r'גניזת קהיר', 'גניזת קהיר'), (r'נוסח ארץ ישראל', 'נוסח ארץ ישראל'), (r'הרבנות הצבאית', 'הרבנות הצבאית'),
+ (r'שלחן הטהור', 'שלחן הטהור'),
+]
+from urllib.parse import quote
+from bs4 import NavigableString
+L = r'[\u05d0-\u05ea"\']'
+def wurl(t): return 'https://he.wikipedia.org/w/index.php?title=Special:Search&go=Go&search=' + quote(t)
+done = set()
+for sec in sections:
+    for node in list(sec.find_all(string=True)):
+        if not isinstance(node, NavigableString) or not node.strip(): continue
+        if node.find_parent(['a','h2','h3','summary','th']) or node.find_parent(class_='srcbox'): continue
+        txt = str(node)
+        for pat, title in WIKI:
+            if title in done: continue
+            m = re.search(r'(?<![\u05d0-\u05ea])(?:[והבלכשמ]{0,2})(' + pat + r')(?![\u05d0-\u05ea])', txt)
+            if not m: continue
+            a, b = m.span(1)
+            link = soup.new_tag('a', href=wurl(title), target='_blank', rel='noopener', **{'class': 'wk', 'title': 'ויקיפדיה: ' + title})
+            link.string = txt[a:b]
+            node.replace_with(NavigableString(txt[:a]), link, NavigableString(txt[b:]))
+            done.add(title)
+            break
+print('wiki links:', len(done))
+
 body = ''.join(str(s) for s in sections)
 words = len(re.findall(r'\S+', BeautifulSoup(body, 'html.parser').get_text()))
 mins = max(1, round(words / 200))
@@ -123,6 +160,16 @@ html{{scroll-behavior:smooth;scroll-padding-top:16px}}
 body{{margin:0;background:var(--bg);color:var(--ink);font:18px/1.8 FRL,"Frank Ruhl Libre",serif;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}}
 a{{color:inherit;text-decoration:underline;text-decoration-color:var(--mut);text-decoration-thickness:1px;text-underline-offset:4px;text-decoration-skip-ink:none}}
 a:hover{{text-decoration-color:var(--ink)}}
+a.wk{{text-decoration-style:dotted;text-decoration-color:var(--mut)}}
+a.sf{{cursor:pointer}}
+a.sf::after{{content:"";display:inline-block;width:.42em;height:.42em;margin-inline-start:.25em;border-radius:50%;background:var(--mut);vertical-align:.18em;opacity:.7}}
+.sbx{{margin:6px 0 20px;padding:16px 18px 6px;background:var(--card);border-radius:16px;box-shadow:0 1px 0 var(--line),0 8px 28px -18px rgba(0,0,0,.35);max-height:62vh;overflow:auto;animation:sbx .18s ease-out}}
+@keyframes sbx{{from{{opacity:0;transform:translateY(-4px)}}}}
+@media (prefers-reduced-motion:reduce){{.sbx{{animation:none}}}}
+.sbx .h{{position:sticky;top:-16px;background:var(--card);display:flex;justify-content:space-between;align-items:center;gap:10px;font:500 14px/1.4 FRL,serif;color:var(--mut);margin:-16px -18px 10px;padding:12px 18px}}
+.sbx .x{{all:unset;cursor:pointer;width:32px;height:32px;display:grid;place-items:center;border-radius:50%;background:var(--soft);color:var(--ink)}}
+.sbx p{{margin:0 0 10px;font:19px/1.85 SH,serif}}
+.sbx .ft{{font:14px/1.4 FRL,serif;margin:4px 0 12px}}
 .top{{max-width:760px;margin:0 auto;padding:18px 22px 0;display:flex;gap:18px;font-size:15px;color:var(--mut)}}
 .top a{{text-decoration:none}}
 header.hero{{max-width:760px;margin:0 auto;padding:56px 22px 40px}}
@@ -190,6 +237,35 @@ footer .back{{display:inline-block;margin-bottom:14px;padding:12px 22px;border-r
 <footer><a class="back" href="../">חזרה לסידור הביננו</a><br>סידור קצר · <a href="https://github.com/YisYov/short-siddur" target="_blank" rel="noopener">קוד פתוח</a></footer>
 <a class="up" href="#" aria-label="לראש הדף">↑</a>
 <script>
+
+document.querySelectorAll('main a[href*="sefaria.org"]').forEach(a=>{{
+ a.classList.add('sf');a.setAttribute('aria-expanded','false');a.title='נפתח כאן. לחיצה נוספת סוגרת';
+ a.addEventListener('click',async e=>{{
+  if(!location.protocol.startsWith('http'))return;
+  e.preventDefault();
+  const host=a.closest('p,li,td,blockquote');const anchor=host.closest('table')?host.closest('.tw'):host;
+  const old=anchor.nextElementSibling;
+  if(old&&old.classList.contains('sbx')){{const same=old.dataset.u===a.href;old.remove();document.querySelectorAll('a.sf[aria-expanded=true]').forEach(x=>x.setAttribute('aria-expanded','false'));if(same)return}}
+  const u=new URL(a.href);const ref=decodeURIComponent(u.pathname.slice(1));
+  const box=document.createElement('div');box.className='sbx';box.dataset.u=a.href;box.setAttribute('role','region');
+  const h=document.createElement('div');h.className='h';
+  const t=document.createElement('span');t.textContent=a.textContent+' · טוען...';
+  const x=document.createElement('button');x.className='x';x.textContent='✕';x.setAttribute('aria-label','סגור');x.onclick=()=>{{box.remove();a.setAttribute('aria-expanded','false');a.focus()}};
+  h.append(t,x);box.append(h);anchor.after(box);a.setAttribute('aria-expanded','true');
+  try{{
+   const r=await fetch('https://www.sefaria.org/api/v3/texts/'+encodeURIComponent(ref)+'?version=hebrew&return_format=text_only');
+   const d=await r.json();const v=(d.versions||[])[0];
+   const flat=y=>Array.isArray(y)?y.flatMap(flat):[y];
+   const parts=v?flat(v.text).filter(Boolean):[];
+   if(!parts.length)throw 0;
+   t.textContent=d.heRef||a.textContent;
+   parts.forEach(p=>{{const q=document.createElement('p');q.textContent=String(p).replace(/\\s+/g,' ').trim();box.append(q)}});
+   if(v.versionTitle){{const s=document.createElement('p');s.className='ft';s.style.color='var(--mut)';s.textContent='מהדורה: '+v.versionTitle;box.append(s)}}
+  }}catch(_){{t.textContent=a.textContent+' · לא נטען כאן'}}
+  const l=document.createElement('a');l.href=a.href;l.target='_blank';l.rel='noopener';l.textContent='לפתוח בספריא';
+  const f=document.createElement('p');f.className='ft';f.append(l);box.append(f);
+ }});
+}});
 const up=document.querySelector('.up');addEventListener('scroll',()=>up.classList.toggle('on',scrollY>900),{{passive:true}});
 if('serviceWorker' in navigator){{window.addEventListener('load',()=>{{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{{}});navigator.serviceWorker.register('../../sw.js').catch(()=>{{}})}})}}
 </script>
