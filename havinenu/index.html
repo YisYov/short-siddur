@@ -213,10 +213,6 @@ h1{font:700 calc(52px + 2vw)/1 SH,serif;text-align:center;margin:44px 0 0}
 <p class="soon">בהמשך: הפסקי תשובות.</p>
 
 <style>
-.sbx{margin:10px 0 16px;padding:14px 16px;background:var(--bg);border:1px solid var(--line);border-radius:14px;font:calc(17px*var(--z))/1.75 SH,serif;max-height:60vh;overflow:auto}
-.sbx .h{display:flex;justify-content:space-between;gap:10px;font:13px/1.4 FRL,serif;color:var(--mut);margin-bottom:8px}
-.sbx button{all:unset;cursor:pointer;padding:0 6px}
-.sbx p{margin:0 0 8px}
 </style>
 <p class="lk"><a href="iyun/">לעיון המלא והמסודר</a></p>
 <details class="cr"><summary>מקור הנוסח</summary><p class="src" id="src"></p></details>
@@ -459,43 +455,13 @@ $('up').onclick=()=>zoom(.1);$('dn').onclick=()=>zoom(-.1);
 render();
 }
 
-{
-/* מקורות נפתחים במקום. פועל רק באתר עצמאי (GitHub); בתוך Claude הקישור נפתח כרגיל */
-if(!/claude\.ai|claudeusercontent/.test(location.hostname)&&location.protocol.startsWith('http')){
-document.querySelectorAll('#iyun a[href*="sefaria.org/"]').forEach(a=>{
- a.addEventListener('click',async e=>{
-  e.preventDefault();
-  const host=a.closest('p,li,blockquote');
-  const old=host.nextElementSibling;
-  if(old&&old.classList.contains('sbx')&&old.dataset.u===a.href){old.remove();return}
-  if(old&&old.classList.contains('sbx'))old.remove();
-  const ref=decodeURIComponent(new URL(a.href).pathname.slice(1));
-  const box=document.createElement('div');box.className='sbx';box.dataset.u=a.href;
-  const h=document.createElement('div');h.className='h';
-  const t=document.createElement('span');t.textContent=a.textContent+' · טוען...';
-  const x=document.createElement('button');x.textContent='✕';x.setAttribute('aria-label','סגור');x.onclick=()=>box.remove();
-  h.append(t,x);box.append(h);host.after(box);
-  try{
-   const r=await fetch('https://www.sefaria.org/api/v3/texts/'+encodeURIComponent(ref)+'?version=hebrew&return_format=text_only');
-   const d=await r.json();const v=(d.versions||[])[0];
-   const flat=x=>Array.isArray(x)?x.flatMap(flat):[x];
-   const parts=v?flat(v.text).filter(Boolean):[];
-   if(!parts.length)throw 0;
-   t.textContent=(d.heRef||a.textContent)+(v.versionTitle?' · '+v.versionTitle:'');
-   parts.forEach(p=>{const q=document.createElement('p');q.textContent=String(p).replace(/\s+/g,' ').trim();box.append(q)});
-  }catch(_){t.textContent=a.textContent+' · לא נטען'}
-  const l=document.createElement('a');l.href=a.href;l.target='_blank';l.rel='noopener';l.textContent='פתח בספריא';
-  const f=document.createElement('p');f.append(l);box.append(f);
- });
-});
-}
-}
 
 {const t=document.getElementById('iyt'),b=document.getElementById('iyb');
  const set=o=>{b.hidden=!o;t.setAttribute('aria-expanded',o)};
  t.addEventListener('click',()=>set(b.hidden));
  document.querySelectorAll('a[href="#iyun"]').forEach(a=>a.addEventListener('click',()=>set(true)));}
 </script>
+<script src="../assets/panels.js" data-root="#iyun"></script>
 <script>if('serviceWorker' in navigator){window.addEventListener('load',()=>{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{}); navigator.serviceWorker.register('../sw.js').catch(()=>{})})}</script>
 <script data-goatcounter="https://yiyo.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>

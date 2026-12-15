@@ -1,7 +1,7 @@
 // מטמון תחילה (cache-first). כל שינוי בקבצים: להעלות את מספר הגרסה ב-CACHE.
-const CACHE='short-siddur-v12';
+const CACHE='short-siddur-v13';
 const FILES=['./','index.html','manifest.webmanifest','havinenu/','havinenu/index.html','havinenu/iyun/','havinenu/iyun/index.html',
- 'assets/GuttmanKeren.ttf','assets/frl400.woff','assets/frl500.woff',
+ 'assets/panels.js','assets/GuttmanKeren.ttf','assets/frl400.woff','assets/frl500.woff',
  'assets/icon-192.png','assets/icon-512.png','assets/maskable-512.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(n=>n!==CACHE).map(n=>caches.delete(n)))).then(()=>self.clients.claim()))});
