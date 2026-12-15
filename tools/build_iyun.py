@@ -240,6 +240,8 @@ if('serviceWorker' in navigator){{window.addEventListener('load',()=>{{if(naviga
 </body>
 </html>
 '''
+_css = page[page.index('<style>'):page.index('</style>')]
+assert _css.count('{') == _css.count('}'), 'CSS שבור: סוגריים מסולסלים לא מאוזנים'
 out = ROOT / 'havinenu/iyun/index.html'
 out.parent.mkdir(parents=True, exist_ok=True)
 out.write_text(page, encoding='utf-8')
