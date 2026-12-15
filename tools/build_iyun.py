@@ -126,7 +126,7 @@ for sec in sections:
             m = re.search(r'(?<![\u05d0-\u05ea])(?:[והבלכשמ]{0,2})(' + pat + r')(?![\u05d0-\u05ea])', txt)
             if not m: continue
             a, b = m.span(1)
-            link = soup.new_tag('a', href=wurl(title), target='_blank', rel='noopener', **{'class': 'wk', 'title': 'ויקיפדיה: ' + title})
+            link = soup.new_tag('a', href=wurl(title), target='_blank', rel='noopener', **{'class': 'wk', 'data-wt': title, 'title': 'ויקיפדיה: ' + title})
             link.string = txt[a:b]
             node.replace_with(NavigableString(txt[:a]), link, NavigableString(txt[b:]))
             done.add(title)
@@ -160,7 +160,7 @@ html{{scroll-behavior:smooth;scroll-padding-top:16px}}
 body{{margin:0;background:var(--bg);color:var(--ink);font:18px/1.8 FRL,"Frank Ruhl Libre",serif;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}}
 a{{color:inherit;text-decoration:underline;text-decoration-color:var(--mut);text-decoration-thickness:1px;text-underline-offset:4px;text-decoration-skip-ink:none}}
 a:hover{{text-decoration-color:var(--ink)}}
-a.wk{{text-decoration-style:dotted;text-decoration-color:var(--mut)}}
+a.wk{{text-decoration-style:dotted;text-decoration-color:var(--mut);cursor:pointer}}
 a.sf{{cursor:pointer}}
 a.sf::after{{content:"";display:inline-block;width:.42em;height:.42em;margin-inline-start:.25em;border-radius:50%;background:var(--mut);vertical-align:.18em;opacity:.7}}
 .sbx{{margin:6px 0 20px;padding:16px 18px 6px;background:var(--card);border-radius:16px;box-shadow:0 1px 0 var(--line),0 8px 28px -18px rgba(0,0,0,.35);max-height:62vh;overflow:auto;animation:sbx .18s ease-out}}
@@ -170,6 +170,8 @@ a.sf::after{{content:"";display:inline-block;width:.42em;height:.42em;margin-inl
 .sbx .x{{all:unset;cursor:pointer;width:32px;height:32px;display:grid;place-items:center;border-radius:50%;background:var(--soft);color:var(--ink)}}
 .sbx p{{margin:0 0 10px;font:19px/1.85 SH,serif}}
 .sbx .ft{{font:14px/1.4 FRL,serif;margin:4px 0 12px}}
+.wkx p{{font:17px/1.75 FRL,serif}}
+.wkx p.ft{{font-size:14px}}
 .top{{max-width:760px;margin:0 auto;padding:18px 22px 0;display:flex;gap:18px;font-size:15px;color:var(--mut)}}
 .top a{{text-decoration:none}}
 header.hero{{max-width:760px;margin:0 auto;padding:56px 22px 40px}}
@@ -263,6 +265,33 @@ document.querySelectorAll('main a[href*="sefaria.org"]').forEach(a=>{{
    if(v.versionTitle){{const s=document.createElement('p');s.className='ft';s.style.color='var(--mut)';s.textContent='מהדורה: '+v.versionTitle;box.append(s)}}
   }}catch(_){{t.textContent=a.textContent+' · לא נטען כאן'}}
   const l=document.createElement('a');l.href=a.href;l.target='_blank';l.rel='noopener';l.textContent='לפתוח בספריא';
+  const f=document.createElement('p');f.className='ft';f.append(l);box.append(f);
+ }});
+}});
+
+document.querySelectorAll('main a.wk').forEach(a=>{{
+ a.setAttribute('aria-expanded','false');
+ a.addEventListener('click',async e=>{{
+  if(!location.protocol.startsWith('http'))return;
+  e.preventDefault();
+  const host=a.closest('p,li,td,blockquote');const anchor=host.closest('table')?host.closest('.tw'):host;
+  const old=anchor.nextElementSibling;
+  if(old&&old.classList.contains('sbx')){{const same=old.dataset.u===a.href;old.remove();document.querySelectorAll('a[aria-expanded=true]').forEach(x=>x.setAttribute('aria-expanded','false'));if(same)return}}
+  const box=document.createElement('div');box.className='sbx wkx';box.dataset.u=a.href;box.setAttribute('role','region');
+  const h=document.createElement('div');h.className='h';
+  const t=document.createElement('span');t.textContent=a.dataset.wt+' · טוען...';
+  const x=document.createElement('button');x.className='x';x.textContent='✕';x.setAttribute('aria-label','סגור');x.onclick=()=>{{box.remove();a.setAttribute('aria-expanded','false');a.focus()}};
+  h.append(t,x);box.append(h);anchor.after(box);a.setAttribute('aria-expanded','true');
+  let url='https://he.wikipedia.org/wiki/'+encodeURIComponent(a.dataset.wt.replace(/ /g,'_'));
+  try{{
+   const r=await fetch('https://he.wikipedia.org/api/rest_v1/page/summary/'+encodeURIComponent(a.dataset.wt.replace(/ /g,'_'))+'?redirect=true');
+   if(!r.ok)throw 0;const d=await r.json();
+   t.textContent=d.title||a.dataset.wt;
+   if(d.content_urls&&d.content_urls.desktop)url=d.content_urls.desktop.page;
+   (d.extract||'').split(/\\n+/).filter(Boolean).forEach(p=>{{const q=document.createElement('p');q.textContent=p;box.append(q)}});
+   if(!d.extract)throw 0;
+  }}catch(_){{t.textContent=a.dataset.wt+' · לא נטען כאן'}}
+  const l=document.createElement('a');l.href=url;l.target='_blank';l.rel='noopener';l.textContent='לערך המלא בוויקיפדיה';
   const f=document.createElement('p');f.className='ft';f.append(l);box.append(f);
  }});
 }});
