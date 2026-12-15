@@ -160,7 +160,7 @@ page = f'''<!DOCTYPE html>
 @font-face{{font-family:FRL;src:url(../../assets/frl500.woff);font-weight:500;font-display:swap}}
 :root{{color-scheme:light dark;--bg:light-dark(#f5efe3,#141210);--ink:light-dark(#2a2520,#ece5d8);--mut:light-dark(#857a68,#9a8f7d);--line:light-dark(#ddd2bd,#2c2722);--soft:light-dark(#ebe2d1,#1d1a17);--card:light-dark(#fbf7ef,#191613)}}
 *{{box-sizing:border-box}}
-html{{scroll-behavior:smooth;scroll-padding-top:16px}}
+html{{scroll-padding-top:16px}}
 @media (prefers-reduced-motion:reduce){{html{{scroll-behavior:auto}}}}
 body{{margin:0;background:var(--bg);color:var(--ink);font:18px/1.8 FRL,"Frank Ruhl Libre",serif;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}}
 a{{color:inherit;text-decoration:underline;text-decoration-color:var(--mut);text-decoration-thickness:1px;text-underline-offset:4px;text-decoration-skip-ink:none}}
@@ -233,6 +233,11 @@ footer .back{{display:inline-block;margin-bottom:14px;padding:12px 22px;border-r
 <a class="up" href="#" aria-label="לראש הדף">↑</a>
 <script src="../../assets/panels.js" data-root="main"></script>
 <script>
+document.querySelectorAll('nav.toc a, a.up').forEach(a=>a.addEventListener('click',e=>{{
+ const id=a.getAttribute('href').slice(1);const el=id?document.getElementById(id):document.body;if(!el)return;e.preventDefault();
+ const sm=!matchMedia('(prefers-reduced-motion: reduce)').matches;
+ scrollTo({{top:id?el.getBoundingClientRect().top+scrollY-12:0,behavior:sm?'smooth':'auto'}});
+ history.replaceState(null,'',id?'#'+id:location.pathname);}}));
 const up=document.querySelector('.up');addEventListener('scroll',()=>up.classList.toggle('on',scrollY>900),{{passive:true}});
 if('serviceWorker' in navigator){{window.addEventListener('load',()=>{{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{{}});navigator.serviceWorker.register('../../sw.js').catch(()=>{{}})}})}}
 </script>
