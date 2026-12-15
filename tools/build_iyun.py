@@ -85,6 +85,11 @@ if s:
             ul = li.parent
             ul.insert_after(d)
             li.extract()
+            # markdown שובר את התוכן המוזח לפסקאות נפרדות אחרי הרשימה: מכניסים את כולן לתוך החלונית
+            for sib in list(d.find_next_siblings()):
+                inner.append(sib.extract())
+            for p in inner.find_all('p'):
+                if not p.find('strong'): p['class'] = ['q']
             if not ul.find('li'): ul.extract()
             break
 

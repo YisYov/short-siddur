@@ -36,6 +36,14 @@ function open(a,title,load,full,fullText,cls){
 }
 const para=(box,s,c)=>{const q=document.createElement('p');if(c)q.className=c;q.textContent=String(s).replace(/\s+/g,' ').trim();box.append(q)};
 
+/* הפניות כלליות (דף, פרק, סימן) מצומצמות לקטע של הסוגיה */
+const NARROW={'Berakhot.29a':'Berakhot.29a.13-22','Mishneh_Torah,_Prayer_and_the_Priestly_Blessing.2':'Mishneh_Torah,_Prayer_and_the_Priestly_Blessing.2.2-4',
+ 'Shulchan_Arukh,_Orach_Chayim.110':'Shulchan_Arukh,_Orach_Chayim.110.1-2','Mishnah_Berurah.110':'Mishnah_Berurah.110.1-13',
+ 'Arukh_HaShulchan,_Orach_Chaim.110':'Arukh_HaShulchan,_Orach_Chaim.110.1-6'};
+const narrow=a=>{const u=new URL(a.href);const r=decodeURIComponent(u.pathname.slice(1));
+ let n=NARROW[r];if(!n&&/תפילה ב, ב-ד/.test(a.textContent)&&r.endsWith('Blessing.2.2'))n=r+'-4';
+ if(!n&&/קי, א-ז/.test(a.textContent)&&r==='Mishnah_Berurah.110.1')n='Mishnah_Berurah.110.1-7';
+ if(n){u.pathname='/'+n;a.href=u.toString()}};
 function sefaria(a){
   const ref=decodeURIComponent(new URL(a.href).pathname.slice(1));
   open(a,a.textContent,async(box,t)=>{
@@ -59,7 +67,7 @@ function wiki(a){
 }
 document.querySelectorAll(ROOT+' a[href^="http"]').forEach(a=>{
   const u=new URL(a.href);
-  if(/(^|\.)sefaria\.org(\.il)?$/.test(u.hostname)&&u.pathname.length>1&&!u.pathname.startsWith('/api')){a.classList.add('sf');a.setAttribute('aria-expanded','false');if(live)a.addEventListener('click',e=>{e.preventDefault();sefaria(a)})}
+  if(/(^|\.)sefaria\.org(\.il)?$/.test(u.hostname)&&u.pathname.length>1&&!u.pathname.startsWith('/api')){narrow(a);a.classList.add('sf');a.setAttribute('aria-expanded','false');if(live)a.addEventListener('click',e=>{e.preventDefault();sefaria(a)})}
   else if(u.hostname==='he.wikipedia.org'&&(u.pathname.startsWith('/wiki/')||a.dataset.wt)){a.classList.add('wk');a.setAttribute('aria-expanded','false');if(live)a.addEventListener('click',e=>{e.preventDefault();wiki(a)})}
   else{a.classList.add('ext');a.target='_blank';a.rel='noopener'}
 });
