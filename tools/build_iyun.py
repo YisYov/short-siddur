@@ -65,7 +65,7 @@ if s:
             nodes.append(nxt); nxt = nxt.find_next_sibling()
         for n_ in nodes: box.append(n_.extract())
         for p in box.find_all('p'):
-            if p.get_text().startswith('['): p['class'] = ['ed']
+            if p.get_text().startswith('[') or p.get_text().startswith('הערת העורך'): p['class'] = ['ed']
             elif not p.find('strong'): p['class'] = ['q']
 
 # קומרנא: הטקסט המלא בתוך details
@@ -80,7 +80,8 @@ if s:
             kids = list(li.contents)
             for k in kids[1:]: inner.append(k.extract())
             for p in inner.find_all('p'):
-                if not p.find('strong'): p['class'] = ['q']
+                if p.get_text().startswith('הערת העורך'): p['class'] = ['ed']
+                elif not p.find('strong'): p['class'] = ['q']
             d.append(inner)
             ul = li.parent
             ul.insert_after(d)
@@ -89,7 +90,8 @@ if s:
             for sib in list(d.find_next_siblings()):
                 inner.append(sib.extract())
             for p in inner.find_all('p'):
-                if not p.find('strong'): p['class'] = ['q']
+                if p.get_text().startswith('הערת העורך'): p['class'] = ['ed']
+                elif not p.find('strong'): p['class'] = ['q']
             if not ul.find('li'): ul.extract()
             break
 
@@ -199,6 +201,7 @@ section.feature{{margin:40px -22px 0;padding:48px 22px 24px;background:var(--car
 .srcbox h3{{margin-top:0;font-family:SH,serif;font-weight:400;font-size:26px}}
 .srcbox p.q{{font:20px/1.9 SH,serif}}
 .srcbox p.ed{{font-size:15px;color:var(--mut)}}
+.srcbox .tr{{font:400 15px/1.5 FRL,serif;color:var(--mut)}}
 .srcbox ul{{font-size:15px;line-height:1.6}}
 details.full{{margin:10px 0 26px}}
 details.full summary{{cursor:pointer;list-style:none;display:inline-flex;align-items:center;gap:10px;padding:10px 18px;border-radius:999px;background:var(--soft);font-weight:500}}
